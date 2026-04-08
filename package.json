@@ -1,0 +1,31 @@
+{
+  "name": "lab-assignment-3",
+  "version": "1.0.0",
+  "description": "Lab Assignment 3 - Full Stack User Management System with Testing",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "jest --testPathPattern=tests/",
+    "test:coverage": "jest --testPathPattern=tests/ --coverage --coverageDirectory=evidence/coverage",
+    "test:json": "jest --testPathPattern=tests/ --json --outputFile=evidence/test-results.json 2>&1 || true",
+    "lint": "eslint src/ --format stylish",
+    "lint:before": "eslint before-fix/ --format stylish",
+    "lint:report": "eslint src/ --format json --output-file evidence/eslint-after.json || true",
+    "lint:before:report": "eslint before-fix/ --format json --output-file evidence/eslint-before.json || true",
+    "audit": "npm audit --audit-level=moderate 2>&1 || true"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.4"
+  }
+}
