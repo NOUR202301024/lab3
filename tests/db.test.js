@@ -1,4 +1,4 @@
-// 🧪 Database Tests — Direct SQLite CRUD operations
+// Database Tests — Direct SQLite CRUD operations
 const { getDb, closeDb } = require('../src/db');
 
 let db;
@@ -10,7 +10,7 @@ beforeAll(() => {
 
 afterAll(() => { closeDb(); });
 
-describe('🗄️ Database — Table Structure', () => {
+describe('Database — Table Structure', () => {
   test('users table exists', () => {
     const table = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='users'").get();
     expect(table).toBeTruthy();
@@ -26,7 +26,7 @@ describe('🗄️ Database — Table Structure', () => {
   });
 });
 
-describe('🗄️ Database — CREATE (INSERT)', () => {
+describe('Database — CREATE (INSERT)', () => {
   test('inserts a user and returns an ID', () => {
     const result = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run('Test User', 'db_insert@test.com');
     expect(result.lastInsertRowid).toBeGreaterThan(0);
@@ -47,7 +47,7 @@ describe('🗄️ Database — CREATE (INSERT)', () => {
   });
 });
 
-describe('🗄️ Database — READ (SELECT)', () => {
+describe('Database — READ (SELECT)', () => {
   test('retrieves a user by email', () => {
     db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run('Read Test', 'db_read@test.com');
     const user = db.prepare('SELECT * FROM users WHERE email = ?').get('db_read@test.com');
@@ -66,7 +66,7 @@ describe('🗄️ Database — READ (SELECT)', () => {
   });
 });
 
-describe('🗄️ Database — UPDATE', () => {
+describe('Database — UPDATE', () => {
   test('updates a user name', () => {
     const r = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run('Before Update', 'db_update@test.com');
     db.prepare('UPDATE users SET name = ? WHERE id = ?').run('After Update', r.lastInsertRowid);
@@ -80,7 +80,7 @@ describe('🗄️ Database — UPDATE', () => {
   });
 });
 
-describe('🗄️ Database — DELETE', () => {
+describe('Database — DELETE', () => {
   test('deletes a user by ID', () => {
     const r = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run('To Delete', 'db_delete@test.com');
     db.prepare('DELETE FROM users WHERE id = ?').run(r.lastInsertRowid);

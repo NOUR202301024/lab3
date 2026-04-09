@@ -12,7 +12,10 @@
     "lint:before": "eslint before-fix/ --format stylish",
     "lint:report": "eslint src/ --format json --output-file evidence/eslint-after.json || true",
     "lint:before:report": "eslint before-fix/ --format json --output-file evidence/eslint-before.json || true",
-    "audit": "npm audit --audit-level=moderate 2>&1 || true"
+    "audit": "npm audit --audit-level=moderate 2>&1 || true",
+    "db:demo": "node scripts/db-demo.js",
+    "debug:log": "node scripts/debug-log.js",
+    "test:erp": "jest --testPathPattern=tests/erp"
   },
   "dependencies": {
     "better-sqlite3": "^9.4.3",

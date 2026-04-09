@@ -1,4 +1,4 @@
-// 🧪 Validation Tests — Input validation and sanitization
+// Validation Tests — Input validation and sanitization
 const request = require('supertest');
 const app = require('../src/app');
 const { closeDb } = require('../src/db');
@@ -6,7 +6,7 @@ const { closeDb } = require('../src/db');
 beforeAll(() => { process.env.NODE_ENV = 'test'; });
 afterAll(() => { closeDb(); });
 
-describe('✅ Validation — Required Fields', () => {
+describe('Validation — Required Fields', () => {
   test('rejects empty body', async () => {
     const res = await request(app).post('/api/users').send({});
     expect(res.status).toBe(400);
@@ -30,7 +30,7 @@ describe('✅ Validation — Required Fields', () => {
   });
 });
 
-describe('✅ Validation — Email Format', () => {
+describe('Validation — Email Format', () => {
   test('rejects "notanemail"', async () => {
     const res = await request(app).post('/api/users').send({ name: 'Test', email: 'notanemail' });
     expect(res.status).toBe(400);
@@ -49,7 +49,7 @@ describe('✅ Validation — Email Format', () => {
   });
 });
 
-describe('✅ Validation — ID Parameter', () => {
+describe('Validation — ID Parameter', () => {
   test('rejects non-integer ID "abc"', async () => {
     const res = await request(app).get('/api/users/abc');
     expect(res.status).toBe(400);
@@ -71,7 +71,7 @@ describe('✅ Validation — ID Parameter', () => {
   });
 });
 
-describe('✅ Validation — Name Length', () => {
+describe('Validation — Name Length', () => {
   test('rejects name longer than 100 characters', async () => {
     const longName = 'A'.repeat(101);
     const res = await request(app).post('/api/users').send({ name: longName, email: 'length@test.com' });

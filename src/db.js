@@ -8,7 +8,7 @@ let db = null;
 function getDb() {
   if (!db) {
     if (process.env.NODE_ENV === 'test') {
-      // ✅ Use in-memory DB for tests (isolated, fast, no file I/O)
+      // Use in-memory DB for tests (isolated, fast, no file I/O)
       db = new Database(':memory:');
     } else {
       const dataDir = path.join(__dirname, '../data');
@@ -27,7 +27,17 @@ function initDb(database) {
       name TEXT NOT NULL,
       email TEXT UNIQUE NOT NULL,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    )
+    );
+
+    CREATE TABLE IF NOT EXISTS orders (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      product TEXT NOT NULL,
+      quantity INTEGER NOT NULL DEFAULT 1,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
   `);
 }
 

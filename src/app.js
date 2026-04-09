@@ -1,4 +1,4 @@
-// ✅ AFTER FIX — Secured Express Application
+// Secured Express Application
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -6,17 +6,18 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 require('dotenv').config();
 
-const usersRouter = require('./routes/users');
+const usersRouter  = require('./routes/users');
+const ordersRouter = require('./routes/orders');
 
 const app = express();
 
-// ✅ Security: HTTP security headers
+// Security: HTTP security headers
 app.use(helmet());
 
-// ✅ Security: Restrict CORS to allowed origin only
+// Security: Restrict CORS to allowed origin only
 app.use(cors({ origin: process.env.ALLOWED_ORIGIN || 'http://localhost:3000' }));
 
-// ✅ Security: Rate limiting — max 100 requests per 15 minutes
+// Security: Rate limiting — max 100 requests per 15 minutes
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });
 app.use(limiter);
 
@@ -24,7 +25,8 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
-app.use('/api/users', usersRouter);
+app.use('/api/users',  usersRouter);
+app.use('/api/orders', ordersRouter);
 
 // Health check endpoint
 app.get('/health', (req, res) => {

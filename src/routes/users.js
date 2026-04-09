@@ -1,4 +1,4 @@
-// ✅ AFTER FIX — Safe CRUD routes with validation and parameterized queries
+// Safe CRUD routes with validation and parameterized queries
 const express = require('express');
 const { body, param, validationResult } = require('express-validator');
 const { getDb } = require('../db');
@@ -25,7 +25,7 @@ function validate(req, res) {
 // GET /api/users — list all users
 router.get('/', (req, res) => {
   try {
-    // ✅ Parameterized query (no SQL injection risk)
+    // Parameterized query (no SQL injection risk)
     const users = getDb().prepare('SELECT * FROM users ORDER BY created_at DESC').all();
     res.json(users);
   } catch {
@@ -36,7 +36,7 @@ router.get('/', (req, res) => {
 // GET /api/users/:id — get one user
 router.get('/:id', idValidation, (req, res) => {
   if (!validate(req, res)) return;
-  // ✅ Parameterized query
+  // Parameterized query
   const user = getDb().prepare('SELECT * FROM users WHERE id = ?').get(req.params.id);
   if (!user) return res.status(404).json({ error: 'User not found' });
   res.json(user);

@@ -1,4 +1,4 @@
-// 🧪 Integration Tests — Full API flow via HTTP (supertest)
+// Integration Tests — Full API flow via HTTP (supertest)
 const request = require('supertest');
 const app = require('../src/app');
 const { closeDb } = require('../src/db');
@@ -6,7 +6,7 @@ const { closeDb } = require('../src/db');
 beforeAll(() => { process.env.NODE_ENV = 'test'; });
 afterAll(() => { closeDb(); });
 
-describe('🔗 Integration — Health Check', () => {
+describe('Integration — Health Check', () => {
   test('GET /health returns 200 and OK status', async () => {
     const res = await request(app).get('/health');
     expect(res.status).toBe(200);
@@ -14,7 +14,7 @@ describe('🔗 Integration — Health Check', () => {
   });
 });
 
-describe('🔗 Integration — Create User (POST /api/users)', () => {
+describe('Integration — Create User (POST /api/users)', () => {
   test('creates a user with valid data', async () => {
     const res = await request(app)
       .post('/api/users')
@@ -37,7 +37,7 @@ describe('🔗 Integration — Create User (POST /api/users)', () => {
   });
 });
 
-describe('🔗 Integration — Read Users (GET /api/users)', () => {
+describe('Integration — Read Users (GET /api/users)', () => {
   test('returns an array of users', async () => {
     const res = await request(app).get('/api/users');
     expect(res.status).toBe(200);
@@ -50,7 +50,7 @@ describe('🔗 Integration — Read Users (GET /api/users)', () => {
   });
 });
 
-describe('🔗 Integration — Update User (PUT /api/users/:id)', () => {
+describe('Integration — Update User (PUT /api/users/:id)', () => {
   test('updates a user successfully', async () => {
     const create = await request(app).post('/api/users').send({ name: 'Charlie', email: 'charlie@integration.com' });
     const id = create.body.id;
@@ -60,7 +60,7 @@ describe('🔗 Integration — Update User (PUT /api/users/:id)', () => {
   });
 });
 
-describe('🔗 Integration — Delete User (DELETE /api/users/:id)', () => {
+describe('Integration — Delete User (DELETE /api/users/:id)', () => {
   test('deletes a user successfully', async () => {
     const create = await request(app).post('/api/users').send({ name: 'Dave', email: 'dave@integration.com' });
     const id = create.body.id;

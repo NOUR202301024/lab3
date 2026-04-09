@@ -1,4 +1,4 @@
-// 🧪 Security Tests — HTTP security headers, injection protection, input hardening
+// Security Tests — HTTP security headers, injection protection, input hardening
 const request = require('supertest');
 const app = require('../src/app');
 const { closeDb } = require('../src/db');
@@ -6,7 +6,7 @@ const { closeDb } = require('../src/db');
 beforeAll(() => { process.env.NODE_ENV = 'test'; });
 afterAll(() => { closeDb(); });
 
-describe('🔒 Security — HTTP Headers (Helmet)', () => {
+describe('Security — HTTP Headers (Helmet)', () => {
   let res;
   beforeAll(async () => {
     res = await request(app).get('/health');
@@ -29,7 +29,7 @@ describe('🔒 Security — HTTP Headers (Helmet)', () => {
   });
 });
 
-describe('🔒 Security — SQL Injection Prevention', () => {
+describe('Security — SQL Injection Prevention', () => {
   test('blocks "1 OR 1=1" injection in ID param', async () => {
     const res = await request(app).get('/api/users/1 OR 1=1');
     expect(res.status).toBe(400);
@@ -46,7 +46,7 @@ describe('🔒 Security — SQL Injection Prevention', () => {
   });
 });
 
-describe('🔒 Security — XSS Prevention', () => {
+describe('Security — XSS Prevention', () => {
   test('rejects script tag in name field (invalid chars in email → 400)', async () => {
     const res = await request(app).post('/api/users').send({
       name: '<script>alert("xss")</script>',
@@ -61,7 +61,7 @@ describe('🔒 Security — XSS Prevention', () => {
   });
 });
 
-describe('🔒 Security — API Protection', () => {
+describe('Security — API Protection', () => {
   test('returns 404 (not 500) for unknown routes', async () => {
     const res = await request(app).get('/api/unknown-route');
     expect(res.status).toBe(404);
