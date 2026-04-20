@@ -1,11 +1,9 @@
-// Safe CRUD routes with validation and parameterized queries
 const express = require('express');
 const { body, param, validationResult } = require('express-validator');
 const { getDb } = require('../db');
 
 const router = express.Router();
 
-// Validation rules
 const userValidation = [
   body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 100 }),
   body('email').isEmail().withMessage('Valid email required').normalizeEmail()

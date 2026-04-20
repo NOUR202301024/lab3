@@ -1,4 +1,3 @@
-// Secured Express Application
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -11,13 +10,9 @@ const ordersRouter = require('./routes/orders');
 
 const app = express();
 
-// Security: HTTP security headers
 app.use(helmet());
-
-// Security: Restrict CORS to allowed origin only
 app.use(cors({ origin: process.env.ALLOWED_ORIGIN || 'http://localhost:3000' }));
 
-// Security: Rate limiting — max 100 requests per 15 minutes
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });
 app.use(limiter);
 

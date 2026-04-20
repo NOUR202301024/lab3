@@ -1,30 +1,17 @@
-// BEFORE FIX — Vulnerable CRUD Routes
-// Issues:
-//   [no-var]         Using 'var' throughout
-//   SQL Injection     Direct string concatenation in queries
-//   No validation    Accepts any input without checking
-//   [no-unused-vars] Declared variable never used
-//   [eqeqeq]         Using == instead of ===
-
-var express = require('express')        // ESLint: no-var
-var router = express.Router()           // ESLint: no-var
+var express = require('express')
+var router = express.Router()
 const Database = require('better-sqlite3')
-var db = new Database(':memory:')       // ESLint: no-var
+var db = new Database(':memory:')
 
-var unusedHelper = 'helper'             // ESLint: no-unused-vars
+var unusedHelper = 'helper'
 
 db.exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT)')
 
-// GET /:id — SQL INJECTION VULNERABILITY
 router.get('/:id', function (req, res) {
-  var id = req.params.id  // ESLint: no-var
+  var id = req.params.id
 
-  // CRITICAL: Direct string concatenation — SQL Injection!
-  // Attacker input like: "1 OR 1=1" returns ALL users
-  // Attacker input like: "1; DROP TABLE users--" destroys the database
-  var user = db.prepare('SELECT * FROM users WHERE id = ' + id).get()  // SQL Injection
+  var user = db.prepare('SELECT * FROM users WHERE id = ' + id).get()
 
-  // eqeqeq: using == instead of ===
   if (user == null) {
     res.status(404).json({ error: 'not found' })
   } else {
@@ -32,13 +19,11 @@ router.get('/:id', function (req, res) {
   }
 })
 
-// POST / — No input validation
 router.post('/', function (req, res) {
-  var name = req.body.name   // no-var
-  var email = req.body.email // no-var
+  var name = req.body.name
+  var email = req.body.email
 
-  // No validation: name/email can be null, undefined, or malicious
-  var result = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run(name, email) // no-var
+  var result = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)').run(name, email)
   res.json({ id: result.lastInsertRowid })
 })
 

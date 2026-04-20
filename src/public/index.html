@@ -22,9 +22,17 @@
     th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
     th { background: #f7f7f7; font-weight: bold; }
     .badge { background: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px; }
+    nav { margin-bottom: 24px; }
+    nav a { margin-right: 16px; text-decoration: none; color: #3498db; font-weight: bold; font-size: 14px; }
+    nav a.active { color: #333; border-bottom: 2px solid #333; padding-bottom: 2px; }
   </style>
 </head>
 <body>
+  <nav>
+    <a href="/" class="active">Users</a>
+    <a href="/orders.html">Orders</a>
+  </nav>
+
   <h1>User Management System</h1>
   <p style="color:#777;margin-bottom:20px;">Full-stack Node.js + Express + SQLite &nbsp;|&nbsp; <span class="badge">Test Environment</span></p>
 
@@ -34,8 +42,8 @@
     <input type="hidden" id="editId" />
     <input type="text"  id="name"  placeholder="Full Name" />
     <input type="email" id="email" placeholder="Email Address" />
-    <button class="btn-primary" onclick="saveUser()">Save User</button>
-    <button class="btn-edit" onclick="cancelEdit()" id="cancelBtn" style="display:none;margin-left:8px;">Cancel</button>
+    <button type="button" class="btn-primary" id="saveBtn">Save User</button>
+    <button type="button" class="btn-edit" id="cancelBtn" style="display:none;margin-left:8px;">Cancel</button>
   </div>
 
   <div class="card">
@@ -46,86 +54,6 @@
     </table>
   </div>
 
-  <script>
-    const API = '/api/users';
-
-    function showMsg(text, type) {
-      const el = document.getElementById('msg');
-      el.textContent = text;
-      el.className = type;
-      el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 3000);
-    }
-
-    async function loadUsers() {
-      const res = await fetch(API);
-      const users = await res.json();
-      const tbody = document.getElementById('userList');
-      if (!users.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:#aaa;">No users yet.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = users.map(u => `
-        <tr>
-          <td>${u.id}</td>
-          <td>${escapeHtml(u.name)}</td>
-          <td>${escapeHtml(u.email)}</td>
-          <td>${new Date(u.created_at).toLocaleDateString()}</td>
-          <td>
-            <button class="btn-edit" onclick="editUser(${u.id},'${escapeHtml(u.name)}','${escapeHtml(u.email)}')">Edit</button>
-            <button class="btn-danger" onclick="deleteUser(${u.id})">Delete</button>
-          </td>
-        </tr>`).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    async function saveUser() {
-      const id    = document.getElementById('editId').value;
-      const name  = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      if (!name || !email) return showMsg('Name and email are required.', 'error');
-
-      const method = id ? 'PUT' : 'POST';
-      const url    = id ? `${API}/${id}` : API;
-      const res    = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email }) });
-      const data   = await res.json();
-
-      if (res.ok) {
-        showMsg(id ? 'User updated!' : 'User created!', 'success');
-        cancelEdit();
-        loadUsers();
-      } else {
-        showMsg(data.error || JSON.stringify(data.errors), 'error');
-      }
-    }
-
-    function editUser(id, name, email) {
-      document.getElementById('editId').value = id;
-      document.getElementById('name').value   = name;
-      document.getElementById('email').value  = email;
-      document.getElementById('form-title').textContent = `Edit User #${id}`;
-      document.getElementById('cancelBtn').style.display = 'inline-block';
-    }
-
-    function cancelEdit() {
-      document.getElementById('editId').value = '';
-      document.getElementById('name').value   = '';
-      document.getElementById('email').value  = '';
-      document.getElementById('form-title').textContent = 'Add New User';
-      document.getElementById('cancelBtn').style.display = 'none';
-    }
-
-    async function deleteUser(id) {
-      if (!confirm('Delete this user?')) return;
-      const res = await fetch(`${API}/${id}`, { method: 'DELETE' });
-      if (res.ok) { showMsg('User deleted.', 'success'); loadUsers(); }
-      else showMsg('Delete failed.', 'error');
-    }
-
-    loadUsers();
-  </script>
+  <script src="/app.js"></script>
 </body>
 </html>
